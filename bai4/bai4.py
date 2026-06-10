@@ -1,9 +1,12 @@
 import logging
 
 logging.basicConfig(
-    filename="roster_app.log",
     level=logging.INFO,
-    format="[%(asctime)s] - [%(levelname)s] - %(message)s"
+    format="[%(asctime)s] - [%(levelname)s] - %(message)s",
+    handlers=[
+        logging.FileHandler("roster_app.log"),
+        logging.StreamHandler()
+    ]
 )
 
 roster = [
